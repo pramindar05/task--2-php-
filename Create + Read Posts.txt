@@ -1,0 +1,29 @@
+<?php
+include 'db.php';
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+}
+?>
+
+<h2>Welcome, <?php echo $_SESSION['user']; ?></h2>
+<a href="logout.php">Logout</a>
+
+<h3>Add Post</h3>
+<form method="post" action="insert.php">
+    <input type="text" name="title" required placeholder="Title"><br><br>
+    <textarea name="content" required placeholder="Content"></textarea><br><br>
+    <button>Add</button>
+</form>
+
+<h3>All Posts</h3>
+
+<?php
+$result = mysqli_query($conn, "SELECT * FROM posts ORDER BY id DESC");
+while ($row = mysqli_fetch_assoc($result)) {
+?>
+    <h4><?php echo $row['title']; ?></h4>
+    <p><?php echo $row['content']; ?></p>
+    <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a> |
+    <a href="delete.php?id=<?php echo $row['id']; ?>">Delete</a>
+    <hr>
+<?php } ?>
